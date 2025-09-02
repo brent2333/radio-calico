@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Calico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.4.12/dist/hls.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-icon">🐱</div>
+            Radio Calico
+        </a>
+    </header>
+
+    <div class="main-container">
+        <div class="album-section">
+            <div id="albumArtPlaceholder" class="large-album-art-placeholder">🎵</div>
+            <img id="albumArt" class="large-album-art" style="display: none;" alt="Album Art">
+        </div>
+        
+        <div class="track-info-section">
+            <div id="currentArtist" class="artist-name metadata-loading">Shandi Sinnamon</div>
+            <div id="currentTitle" class="song-title metadata-loading">He's A Dream (1983)</div>
+            <div id="currentAlbum" class="album-info">Flashdance (Original Motion Picture Soundtrack)</div>
+            <div id="currentInfo" class="quality-info">Source quality: 16-bit 44.1kHz</div>
+            <div class="stream-quality">Stream quality: 48kHz FLAC / HLS Lossless</div>
+            
+            <div class="rating-label">Rate this track: 👍 👎</div>
+            <div id="ratingSection" class="rating-section">
+                <div class="rating-buttons">
+                    <button id="thumbsUpBtn" class="rating-button thumbs-up" title="Rate this song positively">👍</button>
+                    <button id="thumbsDownBtn" class="rating-button thumbs-down" title="Rate this song negatively">👎</button>
+                </div>
+                <div class="rating-counts">
+                    <div class="rating-count thumbs-up-count">
+                        <span>👍</span>
+                        <span id="thumbsUpCount">0</span>
+                    </div>
+                    <div class="rating-count thumbs-down-count">
+                        <span>👎</span>
+                        <span id="thumbsDownCount">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="audio-player">
+                <button id="playButton" class="play-pause-btn">▶</button>
+                <div class="time-info">0:35 / Live</div>
+                <div class="volume-control-inline">
+                    <span class="volume-icon-inline">🔊</span>
+                    <input type="range" id="volumeSlider" class="volume-slider-inline" min="0" max="1" step="0.01" value="0.7">
+                </div>
+            </div>
+            
+            <div id="status" class="status stopped" style="display: none;">Ready to play</div>
+        </div>
+    </div>
+
+    <div class="previous-tracks">
+        <div class="previous-tracks-header">Previous tracks:</div>
+        <div id="recentTracksList">
+            <div class="prev-track-item">
+                <div><span class="prev-track-name">TLC:</span> <span class="prev-track-artist">Ain't 2 Proud 2 Beg</span></div>
+            </div>
+            <div class="prev-track-item">
+                <div><span class="prev-track-name">The Raconteurs:</span> <span class="prev-track-artist">Steady, As She Goes</span></div>
+            </div>
+            <div class="prev-track-item">
+                <div><span class="prev-track-name">Mick Jagger:</span> <span class="prev-track-artist">Just Another Night</span></div>
+            </div>
+            <div class="prev-track-item">
+                <div><span class="prev-track-name">Beyoncé:</span> <span class="prev-track-artist">Irreplaceable (Album Version)</span></div>
+            </div>
+            <div class="prev-track-item">
+                <div><span class="prev-track-name">Etta James:</span> <span class="prev-track-artist">I'd Rather Go Blind</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="errorMessage" class="error-message"></div>
+
+    <audio id="audioPlayer" preload="none"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
